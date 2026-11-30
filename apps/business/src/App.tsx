@@ -70,11 +70,12 @@ export default function App(){
   const paidOrders=periodOrders.filter(o=>o.payment_status==='paid');
   const paidIds=new Set(paidOrders.map(o=>o.id));
   const items=orderItems.filter(i=>paidIds.has(i.order_id));
-  const ranked=Object.values(items.reduce((acc:any,i:any)=>{
-   const key=i.product_id||i.product_name;
-   if(!acc[key])acc[key]={name:i.product_name,units:0,revenue:0};
+  const rankedMap=items.reduce<Record<string,{name:string;units:number;revenue:number}>>((acc:any,i:any)=>{
+   const key=String(i.product_id||i.product_name);
+   if(!acc[key])acc[key]={name:String(i.product_name||'Produto'),units:0,revenue:0};
    acc[key].units+=Number(i.quantity)||0;acc[key].revenue+=Number(i.line_total)||0;return acc;
-  },{})).sort((a:any,b:any)=>b.units-a.units||b.revenue-a.revenue).slice(0,6);
+  },{});
+  const ranked=Object.values(rankedMap).sort((a,b)=>b.units-a.units||b.revenue-a.revenue).slice(0,6);
   const months=Array.from({length:6},(_,idx)=>{const d=new Date(now.getFullYear(),now.getMonth()-(5-idx),1);return {key:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`,label:d.toLocaleDateString('pt-BR',{month:'short'}),revenue:0,orders:0};});
   const byMonth=new Map(months.map(m=>[m.key,m]));
   paidOrders.forEach(o=>{const d=new Date(o.created_at),key=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;const m=byMonth.get(key);if(m){m.revenue+=Number(o.total)||0;m.orders++;}});
