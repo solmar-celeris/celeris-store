@@ -94,3 +94,16 @@ body{background:var(--c-bg);color:var(--c-ink)}
 .crm-task-list article .status{width:max-content}
 @media(max-width:1000px){.crm-stage-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.crm-profile-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.crm-stage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.crm-profile{padding:14px}.crm-profile .panel-heading{gap:10px;flex-direction:column}.crm-task-list article{align-items:flex-start;flex-direction:column}}
+
+
+.crm-sales-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 20px}
+.crm-sales-summary article{border:1px solid var(--c-line);border-radius:9px;padding:12px;background:#f7fafd}
+.crm-sales-summary small{display:block;font-size:10px;color:var(--c-muted)}
+.crm-sales-summary strong{display:block;font-size:17px;color:var(--c-ocean);margin-top:6px}
+.crm-order-history{margin:0 0 20px}
+.crm-order-history h3{font-size:14px;color:var(--c-ocean);margin:4px 0 10px}
+.crm-order-history article{display:flex;align-items:center;gap:14px;border-top:1px solid var(--c-line);padding:10px 2px;font-size:11px}
+.crm-order-history article>div{flex:1}
+.crm-order-history article b,.crm-order-history article small{display:block}
+.crm-order-history article small{font-size:10px;color:var(--c-muted);margin-top:4px}
+@media(max-width:600px){.crm-sales-summary{grid-template-columns:1fr 1fr}}
